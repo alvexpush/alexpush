@@ -1,0 +1,23 @@
+# Pova Logistics
+
+Django shipment-tracking application configured for Railway.
+
+## Deploy on Railway
+
+1. Create a Railway project from this GitHub repository.
+2. Add a PostgreSQL service and expose its `DATABASE_URL` to the app service.
+3. Add a strong random `SECRET_KEY` variable.
+4. Set `DEBUG=False`.
+5. Generate a public Railway domain in the service networking settings.
+
+`railway.json` collects static assets, runs database migrations before each
+deployment, starts Gunicorn on Railway's assigned port, and checks `/health/`.
+
+To create the first administrator, set `ADMIN_USERNAME`, `ADMIN_PASSWORD`, and
+optionally `ADMIN_EMAIL`, then run this once from the Railway service shell:
+
+```sh
+python create_admin.py
+```
+
+Never commit `.env`, a SQLite database, logs, or real administrator credentials.

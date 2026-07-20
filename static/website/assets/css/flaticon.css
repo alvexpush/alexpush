@@ -1,0 +1,131 @@
+@font-face {
+    font-family: Flaticon;
+    src: url(../fonts/Flaticon.eot);
+    src: url(../fonts/Flaticond41d.eot?#iefix) format("embedded-opentype"),
+         url(../fonts/Flaticon.woff) format("woff"),
+         url(../fonts/Flaticon.ttf) format("truetype"),
+         url(../fonts/Flaticon.svg#Flaticon) format("svg");
+    font-weight: 400;
+    font-style: normal;
+}
+@media screen and (-webkit-min-device-pixel-ratio: 0) {
+    @font-face {
+        font-family: Flaticon;
+        src: url(Flaticon.html#Flaticon) format("svg");
+    }
+}
+[class*=" flaticon-"]:after,
+[class*=" flaticon-"]:before,
+[class^="flaticon-"]:after,
+[class^="flaticon-"]:before {
+    font-family: Flaticon;
+    font-style: normal;
+}
+.flaticon-scale-1:before {
+    content: "\f100";
+}
+.flaticon-warehouse:before {
+    content: "\f101";
+}
+.flaticon-truck:before {
+    content: "\f102";
+}
+.flaticon-trailer-1:before {
+    content: "\f103";
+}
+.flaticon-tracking-1:before {
+    content: "\f104";
+}
+.flaticon-wrench:before {
+    content: "\f105";
+}
+.flaticon-shopping-bag:before {
+    content: "\f106";
+}
+.flaticon-trailer:before {
+    content: "\f107";
+}
+.flaticon-shipping-1:before {
+    content: "\f108";
+}
+.flaticon-cargo:before {
+    content: "\f109";
+}
+.flaticon-return:before {
+    content: "\f10a";
+}
+.flaticon-shipping:before {
+    content: "\f10b";
+}
+.flaticon-box-4:before {
+    content: "\f10c";
+}
+.flaticon-box-3:before {
+    content: "\f10d";
+}
+.flaticon-scale:before {
+    content: "\f10e";
+}
+.flaticon-payment-terminal:before {
+    content: "\f10f";
+}
+.flaticon-pallet:before {
+    content: "\f110";
+}
+.flaticon-packaging:before {
+    content: "\f111";
+}
+.flaticon-box-2:before {
+    content: "\f112";
+}
+.flaticon-order:before {
+    content: "\f113";
+}
+.flaticon-laptop:before {
+    content: "\f114";
+}
+.flaticon-tracking:before {
+    content: "\f115";
+}
+.flaticon-box-1:before {
+    content: "\f116";
+}
+.flaticon-fragile:before {
+    content: "\f117";
+}
+.flaticon-forklift:before {
+    content: "\f118";
+}
+.flaticon-delivery-man:before {
+    content: "\f119";
+}
+.flaticon-box:before {
+    content: "\f11a";
+}
+.flaticon-crane-1:before {
+    content: "\f11b";
+}
+.flaticon-door:before {
+    content: "\f11c";
+}
+.flaticon-conveyor:before {
+    content: "\f11d";
+}
+.flaticon-crane:before {
+    content: "\f11e";
+}
+.flaticon-connection:before {
+    content: "\f11f";
+}
+.flaticon-checklist:before {
+    content: "\f120";
+}
+.flaticon-call-center:before {
+    content: "\f121";
+}
+.flaticon-plane:before {
+    content: "\f122";
+}
+.flaticon-address-book:before {
+    content: "\f123";
+}

@@ -1,0 +1,828 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+
+<head>
+
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="">
+<meta name="keywords" content="">
+
+<title>Pova logistics - Express Logistics And Transportation Services</title>
+<link rel="icon" type="image/x-icon" href="{% static 'website/assets/img/logo/favicon.png' %}">
+
+<link rel="stylesheet" href="{% static 'website/assets/css/bootstrap.min.css' %}">
+<link rel="stylesheet" href="{% static 'website/assets/css/all-fontawesome.min.css' %}">
+<link rel="stylesheet" href="{% static 'website/assets/css/flaticon.css' %}">
+<link rel="stylesheet" href="{% static 'website/assets/css/animate.min.css' %}">
+<link rel="stylesheet" href="{% static 'website/assets/css/magnific-popup.min.css' %}">
+<link rel="stylesheet" href="{% static 'website/assets/css/owl.carousel.min.css' %}">
+<link rel="stylesheet" href="{% static 'website/assets/css/style.css' %}">
+
+<style>
+    .logo-display, .logo-scrolled {
+        max-width: 200px;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+    }
+    .navbar-brand img {
+        max-width: 200px;
+        height: auto;
+    }
+</style>
+
+<style>
+/* === Timeline base === */
+.timeline {
+  position: relative;
+  margin: 20px auto;
+  padding-left: 40px; /* space for line and circles */
+  max-width: 600px;
+}
+
+/* default line (stops at Step 3) */
+.timeline::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 0;
+  width: 4px;
+  height: 330px; /* stops at Step 3 */
+  background-color: #FF5E14;
+  border-radius: 2px;
+  
+}
+
+/* override when delivered (stops at Step 4) */
+.timeline.delivered::after {
+  height: 440px; /* reaches Step 4 */
+}
+
+/* each step */
+.timeline-step {
+  position: relative;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: flex-start;
+}
+
+/* circle */
+.timeline-circle {
+  position: absolute;
+  left: -2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #ddd;
+  color: #fff;
+  font-weight: bold;
+  line-height: 32px;
+  text-align: center;
+  z-index: 1;
+  font-size: 14px;
+}
+
+/* active circle */
+.timeline-step.active .timeline-circle {
+  background-color: #FF5E14;
+}
+
+/* content box */
+.timeline-content {
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  padding: 10px 15px;
+  margin-left: 40px;
+  border-radius: 4px;
+  width: 100%;
+}
+
+.timeline-content h4 {
+  margin: 0 0 5px;
+  font-size: 14px;
+}
+
+/* responsive */
+@media (max-width: 600px) {
+  .timeline {
+    padding-left: 30px;
+  }
+
+  .timeline-circle {
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    font-size: 12px;
+  }
+
+  .timeline-content {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+}
+</style>
+
+
+
+
+
+
+
+
+
+ 
+
+</head>
+<body>
+
+<div class="preloader">
+<div class="loader">
+<div class="loader-box-1"></div>
+<div class="loader-box-2"></div>
+</div>
+</div>
+
+
+<header class="header">
+
+<div class="header-top">
+<div class="container">
+<div class="header-top-wrapper">
+<div class="header-top-left">
+<div class="header-top-contact">
+<ul>
+<li><a href="#"><i class="far fa-map-marker-alt"></i>25/B Fort Wayne, Indiana</a>
+</li>
+<li><a href="tel:+21236547898"><i class="far fa-phone"></i>+1 (260) 232-6725</a></li>
+
+</ul>
+</div>
+</div>
+<div class="header-top-right">
+
+<div class="header-top-social">
+	<li><a href="mailto:info@povalogistics.com"><i class="far fa-envelope"></i>info@povalogistics.com</span></a></li>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="main-navigation">
+<nav class="navbar navbar-expand-lg">
+<div class="container">
+<a class="navbar-brand" href="{% url 'home' %}">
+    <img src="{% static 'website/assets/img/logo/logo.png' %}" class="logo-display" alt="logo" />
+    <img src="{% static 'website/assets/img/logo/logo dark.png' %}" class="logo-scrolled" alt="logo">
+</a>
+<div class="mobile-menu-right">
+<a href="#" class="mobile-search-btn search-box-outer"><i class="far fa-search"></i></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main_nav" aria-expanded="false" aria-label="Toggle navigation">
+<span class="navbar-toggler-icon"><i class="far fa-stream"></i></span>
+</button>
+</div>
+<div class="collapse navbar-collapse" id="main_nav">
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item ">
+<li class="nav-item"><a class="nav-link active" href="{% url 'home' %}">Home</a></li>
+	
+</li>
+
+<li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
+<li class="nav-item"><a class="nav-link" href="{% url 'service' %}">Service</a></li>
+
+<!-- <li class="nav-item dropdown">
+<a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Service</a>
+<ul class="dropdown-menu fade-up">
+<li><a class="dropdown-item" href="service.php">Air and Ocean Freight</a></li>
+<li><a class="dropdown-item" href="service-2.php">Service Two</a></li>
+<li><a class="dropdown-item" href="service-3.php">Service Three</a></li>
+<li><a class="dropdown-item" href="service-single.php">Service Details</a></li>
+</ul>
+</li> -->
+
+<li class="nav-item"><a class="nav-link" href="{% url 'tracking' %}">Track & Trace</a></li>
+
+<li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
+</ul>
+<div class="header-nav-right">
+<div class="header-nav-search">
+<a href="#" class="search-box-outer"><i class="far fa-search"></i></a>
+</div>
+<div class="header-btn">
+<a href="{% url 'contact' %}" class="theme-btn">GET QUOTE<i class="far fa-arrow-right"></i></a>
+</div>
+</div>
+</div>
+</div>
+</nav>
+</div>
+</header>
+
+
+<div class="search-popup">
+<button class="close-search"><span class="far fa-times"></span></button>
+<form action="#">
+<div class="form-group">
+<input type="search" name="search-field" placeholder="Search Here..." required>
+<button type="submit"><i class="far fa-search"></i></button>
+</div>
+</form>
+</div>
+
+<main class="main">
+
+<div class="site-breadcrumb" style="background: url('{% static 'website/assets/img/breadcrumb/breadcrumb.jpg' %}');"></div>
+<div class="container">
+<h2 class="breadcrumb-title">Track Package</h2>
+<ul class="breadcrumb-menu">
+<li><a href="{% url 'home' %}"><i class="far fa-home"></i> Home</a></li>
+<li class="active">Track & Trace</li>
+</ul>
+</div>
+</div>
+<script type="text/javascript">
+	function Scrolldown() {
+		window.location.hash = '#trackForm';
+	}
+	window.onload = Scrolldown;
+</script>
+
+<div class="contact-area py-120" id="trackForm">
+<div class="container">
+<div class="contact-wrapper">
+<div class="row">
+<div class="col-md-12 align-self-center">
+<div class="contact-form">
+<div class="contact-form-header">
+
+
+<p style='text-align:center;' class='alert text-center alert-success alert-dismissible' role='alert'> Successful tracking: Thanks for being patient <div class='ft-about-content-2'>
+			<div class='ft-section-title-2 headline pera-content'>
+					<h2>Tracking No:
+						<span>{{ shipment.tracking_number }}</span>
+					</h2>
+					
+				</div>
+				<div class='row'>
+					 
+					<div class='col-lg-6'>
+						<div class='ft-about-text-wrapper-2'>
+							<div class='ft-section-title-2 headline pera-content'>
+								<!-- <span class='sub-title'>About Company</span> -->
+								
+								<table class=' table-bordered  table '>
+								    <thead>
+								        <tr>
+								            <th>Package Number</th>
+								            <th>9876</th>
+								        </tr>
+								    </thead>
+								    <tbody>
+								        <tr>
+								            <td>Package Type</td>
+								            <td>{{ shipment.package_description }}</td>
+								        </tr>
+								        <tr class='active-row'>
+								            <td>Departure DateTime</td>
+								            <td>{{ shipment.departure_datetime }}</td>
+								        </tr>
+								        <tr class='active-row'>
+								            <td>Expected Arrival DateTime</td>
+								            <td>{{ shipment.expected_arrival_datetime }}</td>
+								        </tr>
+								        <!-- and so on... -->
+								    </tbody>
+								</table>
+							</div>'
+						</div>
+					</div>
+					<div class='col-lg-6'>
+						<table class='styled-table table-bordered  table'>
+								    <thead>
+								        <tr>
+								            <th>Origin City</th>
+								            <th>{{ shipment.shipper_city }}</th>
+								        </tr>
+								    </thead>
+								    <tbody>
+								        <tr>
+								            <td>Destination City</td>
+								            <td>{{ shipment.receiver_city }}</td>
+								        </tr>
+								        <tr class='active-row'>
+								            <td>Delivery Address</td>
+								            <td>{{ shipment.receiver_address }}</td>
+								        </tr>
+								        <tr class='active-row'>
+								            <td>Receiver Name</td>
+								            <td>{{ shipment.receiver_full_name }}</td>
+								        </tr>
+								        <!-- and so on... -->
+								    </tbody>
+								</table>
+					</div>
+				</div>
+				<div class='row'>
+					<div class='col-lg-6'>
+						<table class='table table-dark table-striped'>
+								    <thead>
+								        <tr>
+								            <th>SHIPPER INFO</th>
+								            <th></th>
+								            
+								        </tr>
+								    </thead>
+								    <tbody>
+								       
+								       
+								        <tr class='active-row'>
+								            <td>Name</td>
+								            <td>{{ shipment.shipper_full_name }}</td>
+								        </tr>
+
+
+										   <td>E-mail</td>
+								            <td> {{ shipment.shipper_email }}</td>
+								        </tr>
+								          <tr class='active-row'>
+								            <td>Country</td>
+								            <td>{{ shipment.shipper_country }}</td>
+								        </tr>
+
+										 <tr class='active-row'>
+								            <td>City</td>
+								            <td>{{ shipment.shipper_city }}</td>
+								        </tr>
+
+										<tr class='active-row'>
+								            <td>Address</td>
+								            <td>{{ shipment.shipper_address }}</td>
+								        </tr>
+								        <!-- and so on... -->
+								    </tbody>
+								</table>
+					</div>
+					<div class='col-lg-6'>
+						<table class=' table table-dark table-striped '>
+								    <thead>
+								        <tr>
+								            <th>RECIEVER INFO</th>
+								            <th></th>
+								            
+								        </tr>
+								    </thead>
+								    <tbody>
+								       
+								       
+								        <tr class='active-row'>
+								            <td>Name</td>
+								            <td>{{ shipment.receiver_full_name }}</td>
+									
+								        </tr>
+
+										
+								          <tr class='active-row'>
+								            <td>Email</td>
+								            <td>{{ shipment.receiver_email }}</td>
+								        </tr>
+
+										<tr class='active-row'>
+								            <td>Country</td>
+								            <td>{{ shipment.receiver_country }}</td>
+								        </tr>
+
+										<tr class='active-row'>
+								            <td>City</td>
+								            <td>{{ shipment.receiver_city }}</td>
+								        </tr>
+
+										<tr class='active-row'>
+								            <td>Address</td>
+								            <td>{{ shipment.receiver_address }}</td>
+								        </tr>
+								        <!-- and so on... -->
+								    </tbody>
+								</table>
+					</div>
+					
+				</div>
+				<br><br>
+				<div class='row'>
+					<div class='col-lg-12'>
+						<table class='styled-table table-bordered  table'>
+								    <thead>
+								        <tr>
+								            <th>Package Description</th>
+								            
+								        </tr>
+								    </thead>
+								    <tbody>
+								       
+								       
+								        <tr class='active-row'>
+								            <td>{{ shipment.package_description }}</td>
+								            
+								       
+								        <!-- and so on... -->
+								    </tbody>
+								</table>
+					</div>
+					
+				</div>
+				<br>
+				<div class='row'>
+					<div class='col-lg-12'>
+						<table class='styled-table table-bordered  table'>
+								    <thead>
+								        <tr>
+								            <th>Transit Point </th>
+								            
+								        </tr>
+								    </thead>
+								    <tbody>
+								       
+								       
+								        <tr class='active-row'>
+								            <td style='color:#EA1E01;'>{{ shipment.transit_point }}</td>
+								            
+								       
+								        <!-- and so on... -->
+								    </tbody>
+								</table>
+					</div>
+					
+				</div>					
+				<br>
+				<div class='row'>
+					<div class='col-lg-12'>
+						<table class='styled-table table-bordered  table'>
+								    <thead>
+								        <tr>
+								            <th>SHIPMENT PROGRESS</th>
+								            
+								        </tr>
+								    </thead>
+								    <tbody>
+								       
+								       
+								        <tr class='active-row'>
+								            <td>{{ shipment.status }}</td>
+								            
+								       
+								        <!-- and so on... -->
+<thead>
+								        <tr>
+								            <th>SHIPMENT Price</th>
+								            
+								        </tr>
+								    </thead>
+								    <tbody>
+								       
+								       
+								        <tr class='active-row'>
+								            <td>{{ shipment.price }}</td>
+								            
+
+
+								    </tbody>
+<tbody>
+								       
+								       
+								        
+
+
+								</table>
+					</div>
+					
+					
+                <!-- filepath: c:\Users\User\Desktop\Main COURIER\courier\tracking\templates\tracking_result.html -->
+              <!-- Timeline -->
+<div class="timeline {% if shipment.status == 'Delivered' %}delivered{% endif %}">
+  <!-- Step 1: Always active -->
+  <div class="timeline-step active">
+    <div class="timeline-circle">1</div>
+    <div class="timeline-content">
+      <h4>Package Registered</h4>
+      <p>{{ shipment.transit_point }}</p>
+    </div>
+  </div>
+
+  <!-- Step 2: Always active -->
+  <div class="timeline-step active">
+    <div class="timeline-circle">2</div>
+    <div class="timeline-content">
+      <h4>Ready for Shipment</h4>
+      <p>Package is ready for shipping.</p>
+    </div>
+  </div>
+
+  <!-- Step 3: Active only if In Transit -->
+  <div class="timeline-step {% if shipment.status == 'In Transit' %}active{% endif %}">
+    <div class="timeline-circle">3</div>
+    <div class="timeline-content">
+      <h4>Shipping Status</h4>
+      <p>{{ shipment.receiver_city }}</p>
+      {% if shipment.status == 'On Hold' or shipment.status == 'Canceled' %}
+        <span style="color:#FF5E14;font-weight:bold;">Status: {{ shipment.status }}</span>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Step 4: Active only if Delivered -->
+  <div class="timeline-step {% if shipment.status == 'Delivered' %}active{% endif %}">
+    <div class="timeline-circle">4</div>
+    <div class="timeline-content">
+      <h4>Delivered</h4>
+      <p>{{ shipment.receiver_address }}</p>
+    </div>
+  </div>
+</div>
+
+				
+
+				</div>
+						<br><br>
+<style type="text/css">
+    #memap {
+    width: 100%;
+    height: 600px;
+}
+  </style> 
+
+		<div class="map-embed">
+            <!-- <iframe id="memap" width="100%" height="390" frameborder="0" style="border:0" allowfullscreen></iframe> -->
+            <div id="memap"></div>
+        </div>
+
+        <br><br><br>
+
+<h2>Know The Location Of Your Package/Parcel</h2>
+<p>It is a long established fact that a reader will be distracted by the readable
+content of a page when looking at its layout. </p>
+</div>
+<form method="get" action="{% url 'tracking_result' %}" id="contact-form">
+
+<div class="form-group">
+<input type="text" class="form-control" name="tracking_number" id="tracking_number" placeholder="Tracking Number" required>
+</div>
+
+<button type="submit" class="theme-btn">Track Package <i class="far fa-paper-plane"></i></button>
+<div class="col-md-12 mt-3">
+<div class="form-messege text-success"></div>
+</div>
+</form>
+</div>
+</div>
+
+</div>
+</div>
+<!-- <div class="contact-map">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d96708.34194156103!2d-74.03927096447748!3d40.759040329405195!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x4a01c8df6fb3cb8!2sSolomon%20R.%20Guggenheim%20Museum!5e0!3m2!1sen!2sbd!4v1619410634508!5m2!1sen!2s" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+</div> -->
+</div>
+</div>
+
+</main>
+
+<footer class="footer-area">
+<div class="footer-widget">
+<div class="container">
+<div class="row footer-widget-wrapper pt-100 pb-70">
+<div class="col-md-6 col-lg-4">
+<div class="footer-widget-box about-us">
+<a href="#" class="footer-logo">
+<img src="assets/img/logo/logo.png" alt="">
+</a>
+<p class="mb-20">
+We have a solution for every need to send or supply products in any mode of freight transport land, sea and air We are an integrated logistics service company with a direct presence in more than 130 countries.
+</p>
+<div class="footer-contact">
+<ul>
+<li><i class="far fa-map-marker-alt"></i>25/B Fort Wayne, Indiana, USA</li>
+<li><a href="tel:+21236547898"><i class="far fa-phone"></i>+1 (260) 232-6725</a></li>
+<li><a href="mailto:info@povalogistics.com"><i class="far fa-envelope"></i><span class="__cf_email__" data-cfemail="790a0c0909160b0d391c01181409151c571a1614">info@povalogistics.com</span></a> </li>
+</ul>
+</div>
+
+</div>
+</div>
+<div class="col-md-6 col-lg-2">
+<div class="footer-widget-box list">
+<h4 class="footer-widget-title">Quick Links</h4>
+<ul class="footer-list">
+<li><a href="#"><i class="fas fa-caret-right"></i> About Us</a></li>
+<li><a href="#"><i class="fas fa-caret-right"></i> FAQ's</a></li>
+<li><a href="#"><i class="fas fa-caret-right"></i> Terms Of Service</a></li>
+<li><a href="#"><i class="fas fa-caret-right"></i> Privacy policy</a></li>
+<li><a href="#"><i class="fas fa-caret-right"></i> Our Services</a></li>
+<li><a href="#"><i class="fas fa-caret-right"></i> Team Members</a></li>
+<li><a href="#"><i class="fas fa-caret-right"></i> Latest Blog</a></li>
+</ul>
+</div>
+</div>
+<div class="col-md-6 col-lg-3">
+<div class="footer-widget-box list">
+<h4 class="footer-widget-title">Our Services</h4>
+<ul class="footer-list">
+<li><a href="#"><i class="fas fa-caret-right"></i> Air Freight Services</a></li>
+<li><a href="#"><i class="fas fa-caret-right"></i> Ocean Freight Services</a></li>
+<li><a href="#"><i class="fas fa-caret-right"></i> Road Freight Services</a></li>
+<li><a href="#"><i class="fas fa-caret-right"></i> Warehousing Services</a></li>
+<li><a href="#"><i class="fas fa-caret-right"></i> Supply Chain Services</a></li>
+<li><a href="#"><i class="fas fa-caret-right"></i> Packaging Services</a></li>
+<li><a href="#"><i class="fas fa-caret-right"></i> Shipping Services</a></li>
+</ul>
+</div>
+</div>
+<div class="col-md-6 col-lg-3">
+<div class="footer-widget-box list">
+<h4 class="footer-widget-title">Newsletter</h4>
+<div class="footer-newsletter">
+<p>Subscribe Our Newsletter To Get Latest Update And News</p>
+<div class="subscribe-form">
+<form action="#">
+<input type="email" class="form-control" placeholder="Your Email">
+<button class="theme-btn" type="submit">
+Subscribe Now <i class="far fa-paper-plane"></i>
+</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="copyright">
+<div class="container">
+<div class="row">
+<div class="col-lg-6 align-self-center">
+<p class="copyright-text">
+&copy; Copyright <span id="date"></span> <a href="#"> Povalogistics </a> All Rights Reserved.
+</p>
+</div>
+<div class="col-lg-6 align-self-center">
+<ul class="footer-menu">
+<li><a href="#">Support</a></li>
+<li><a href="#">Terms Of Services</a></li>
+<li><a href="#">Privacy Policy</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</footer>
+<a href="#" id="scroll-top"><i class="far fa-long-arrow-up"></i></a>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const timeline = document.querySelector('.timeline');
+  const steps = timeline.querySelectorAll('.timeline-step');
+  const progressLine = timeline; // we’ll adjust ::after height
+
+  // Which status is current? (later Django can output {{shipment.status}})
+  const currentStatus = timeline.dataset.status; // "Item Shipped"
+
+  // Find index of step that matches current status
+  let activeIndex = -1;
+  steps.forEach((step, idx) => {
+    if (step.dataset.step === currentStatus) {
+      activeIndex = idx;
+    }
+  });
+
+  // Mark steps active up to activeIndex
+  steps.forEach((step, idx) => {
+    if (idx <= activeIndex) {
+      step.classList.add('active');
+    } else {
+      step.classList.remove('active');
+    }
+  });
+
+  // Adjust orange line height automatically
+  if (activeIndex >= 0) {
+    // total height covered = from top to the center of the active circle
+    const lastActiveStep = steps[activeIndex];
+    const circle = lastActiveStep.querySelector('.timeline-circle');
+    const centerY = circle.offsetTop + circle.offsetHeight / 2;
+
+    timeline.style.setProperty('--progress-height', centerY + 'px');
+    // directly set pseudo-element height using inline style hack:
+    const styleEl = document.createElement('style');
+    styleEl.innerHTML =
+      `.timeline::after {height:${centerY}px !important;}`;
+    document.head.appendChild(styleEl);
+  }
+});
+</script>
+
+<script>
+      function initMap() {
+        var directionsService = new google.maps.DirectionsService;
+        var directionsDisplay = new google.maps.DirectionsRenderer;
+        var map = new google.maps.Map(document.getElementById('memap'), {
+          zoom: 7,
+          center: {lat: 400.85, lng: -100.65}
+        });
+        directionsDisplay.setMap(map);
+
+        var onChangeHandler = function() {
+          calculateAndDisplayRoute(directionsService, directionsDisplay);
+        };
+        // document.getElementById('start').addEventListener('change', onChangeHandler);
+        // document.getElementById('end').addEventListener('change', onChangeHandler);
+        onChangeHandler();
+      }
+
+      function calculateAndDisplayRoute(directionsService, directionsDisplay) {
+        directionsService.route({
+          origin: "Springfield MO, USA",
+          destination: "Macy IN, USA",
+           /*waypoints: [
+            {
+              location: "",
+              stopover: false
+            },{
+              location: "",
+              stopover: true
+            },{
+              location: "",
+              stopover: true
+            }],*/
+          travelMode: 'DRIVING'
+        }, function(response, status) {
+          if (status === 'OK') {
+            directionsDisplay.setDirections(response);
+          } else {
+            // window.alert('Directions request failed due to ' + status);
+          }
+        });		<!-- Update navigation links in the navbar -->
+		<a class="navbar-brand" href="{% url 'home' %}">
+			<img src="{% static 'website/assets/img/logo/logo.png' %}" class="logo-display" alt="logo">
+			<img src="{% static 'website/assets/img/logo/logo dark.png' %}" class="logo-scrolled" alt="logo">
+		</a>
+		...
+		<ul class="navbar-nav ms-auto">
+			<li class="nav-item">
+				<a class="nav-link active" href="{% url 'home' %}">Home</a>
+			</li>
+			<li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
+			<li class="nav-item"><a class="nav-link" href="{% url 'service' %}">Service</a></li>
+			<li class="nav-item"><a class="nav-link" href="{% url 'tracking_result' %}">Track & Trace</a></li>
+			<li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
+		</ul>
+		...
+		<!-- Update breadcrumb background image and links -->
+		<div class="site-breadcrumb" style="background: url('{% static 'website/assets/img/breadcrumb/breadcrumb.jpg' %}');">
+			<div class="container">
+				<h2 class="breadcrumb-title">Track Package</h2>
+				<ul class="breadcrumb-menu">
+					<li><a href="{% url 'home' %}"><i class="far fa-home"></i> Home</a></li>
+					<li class="active">Track & Trace</li>
+				</ul>
+			</div>
+		</div>
+		...
+		<!-- Update footer logo and links -->
+		<a href="{% url 'home' %}" class="footer-logo">
+			<img src="{% static 'website/assets/img/logo/logo.png' %}" alt="">
+		</a>
+		...
+		<ul class="footer-list">
+			<li><a href="{% url 'about' %}"><i class="fas fa-caret-right"></i> About Us</a></li>
+			<li><a href="#"><i class="fas fa-caret-right"></i> FAQ's</a></li>
+			<li><a href="#"><i class="fas fa-caret-right"></i> Terms Of Service</a></li>
+			<li><a href="#"><i class="fas fa-caret-right"></i> Privacy policy</a></li>
+			<li><a href="{% url 'service' %}"><i class="fas fa-caret-right"></i> Our Services</a></li>
+			<li><a href="#"><i class="fas fa-caret-right"></i> Team Members</a></li>
+			<li><a href="#"><i class="fas fa-caret-right"></i> Latest Blog</a></li>
+		</ul>
+		...
+		<!-- Update any other static asset references as needed -->
+		<img src="{% static 'website/assets/img/logo/logo.png' %}" alt="">
+      }
+    </script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAQsqZckaKR4ZDcSZQXnf8iDJqhRpL8iDY&callback=initMap"></script>
+<script src="{% static 'website/assets/js/jquery-3.6.0.min.js' %}"></script>
+<script src="{% static 'website/assets/js/modernizr.min.js' %}"></script>
+<script src="{% static 'website/assets/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'website/assets/js/imagesloaded.pkgd.min.js' %}"></script>
+<script src="{% static 'website/assets/js/jquery.magnific-popup.min.js' %}"></script>
+<script src="{% static 'website/assets/js/isotope.pkgd.min.js' %}"></script>
+<script src="{% static 'website/assets/js/jquery.appear.min.js' %}"></script>
+<script src="{% static 'website/assets/js/jquery.easing.min.js' %}"></script>
+<script src="{% static 'website/assets/js/owl.carousel.min.js' %}"></script>
+<script src="{% static 'website/assets/js/counter-up.js' %}"></script>
+<script src="{% static 'website/assets/js/wow.min.js' %}"></script>
+<script src="{% static 'website/assets/js/main.js' %}"></script>
+
+
+
+
+</body>
+</html>
