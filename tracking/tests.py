@@ -1,3 +1,59 @@
-from django.test import TestCase
+from django.test import TestCase, override_settings
+from django.urls import reverse
 
-# Create your tests here.
+from .models import Shipment
+
+
+@override_settings(
+    STORAGES={
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+    }
+)
+class TrackingResultTests(TestCase):
+    def setUp(self):
+        self.shipment = Shipment.objects.create(
+            tracking_number="POVA-PREMIUM-01",
+            status="In Transit",
+            dispatch_location="Lagos Dispatch Hub",
+            dispatch_latitude=6.524379,
+            dispatch_longitude=3.379206,
+            current_location="Benin Transit Point",
+            current_latitude=6.335000,
+            current_longitude=5.603700,
+            destination_location="Abuja Delivery Centre",
+            destination_latitude=9.076479,
+            destination_longitude=7.398574,
+        )
+
+    def test_tracking_result_contains_route_and_modern_sections(self):
+        response = self.client.get(
+            reverse("tracking_result"),
+            {"tracking_number": "pova-premium-01"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Movement timeline")
+        self.assertContains(response, "Benin Transit Point")
+        self.assertContains(response, '"type": "current"')
+        self.assertEqual(len(response.context["route_points"]), 3)
+
+    def test_unknown_tracking_number_has_friendly_empty_state(self):
+        response = self.client.get(
+            reverse("tracking_result"),
+            {"tracking_number": "UNKNOWN"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "No match found")
+
+    def test_partial_coordinates_are_not_sent_to_map(self):
+        self.shipment.current_longitude = None
+        self.shipment.save(update_fields=["current_longitude"])
+
+        response = self.client.get(
+            reverse("tracking_result"),
+            {"tracking_number": self.shipment.tracking_number},
+        )
+
+        self.assertEqual(len(response.context["route_points"]), 2)
