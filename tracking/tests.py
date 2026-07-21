@@ -1,3 +1,4 @@
+from django.contrib import admin
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
@@ -28,6 +29,8 @@ class TrackingResultTests(TestCase):
             destination_location="Abuja Delivery Centre",
             destination_latitude=9.076479,
             destination_longitude=7.398574,
+            price="12500.50",
+            amount_due="3500.25",
         )
 
     def test_tracking_result_contains_route_and_modern_sections(self):
@@ -41,6 +44,10 @@ class TrackingResultTests(TestCase):
         self.assertContains(response, "Ada Sender")
         self.assertContains(response, "Bola Receiver")
         self.assertContains(response, "Benin Transit Point")
+        self.assertContains(response, "Total value of item")
+        self.assertContains(response, "$12500.50")
+        self.assertContains(response, "Amount due")
+        self.assertContains(response, "$3500.25")
         self.assertContains(response, '"type": "current"')
         self.assertEqual(len(response.context["route_points"]), 3)
 
@@ -67,3 +74,11 @@ class TrackingResultTests(TestCase):
         )
 
         self.assertEqual(len(response.context["route_points"]), 2)
+
+    def test_financial_values_are_editable_in_admin(self):
+        shipment_admin = admin.site._registry[Shipment]
+
+        self.assertNotIn("price", shipment_admin.readonly_fields)
+        self.assertNotIn("amount_due", shipment_admin.readonly_fields)
+        self.assertEqual(Shipment._meta.get_field("price").verbose_name, "Total value of item")
+        self.assertEqual(Shipment._meta.get_field("amount_due").verbose_name, "Amount due")

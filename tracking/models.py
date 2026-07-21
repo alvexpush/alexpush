@@ -35,9 +35,20 @@ class Shipment(models.Model):
         null=True,
         verbose_name="Current location update time",
     )
-    price = models.DecimalField(max_digits=10, decimal_places=2, blank=True, null=True)
+    price = models.DecimalField(
+        "Total value of item",
+        max_digits=10,
+        decimal_places=2,
+        blank=True,
+        null=True,
+    )
     weight = models.DecimalField(max_digits=10, decimal_places=2, blank=True, null=True)
-    amount_due = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    amount_due = models.DecimalField(
+        "Amount due",
+        max_digits=10,
+        decimal_places=2,
+        default=0,
+    )
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="On Hold")
 
     dispatch_location = models.CharField(

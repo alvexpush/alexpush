@@ -105,6 +105,10 @@
           <div><span>Weight</span><strong>{% if shipment.weight %}{{ shipment.weight }} kg{% else %}—{% endif %}</strong></div>
           <div><span>Service</span><strong>Priority logistics</strong></div>
           <div><span>Expected arrival</span><strong>{% if shipment.expected_arrival_datetime %}{{ shipment.expected_arrival_datetime|date:"M d, Y · H:i" }}{% else %}Pending{% endif %}</strong></div>
+          <div class="package-values">
+            <span>Total value of item</span><strong>{% if shipment.price is not None %}${{ shipment.price|floatformat:2 }}{% else %}—{% endif %}</strong>
+            <span>Amount due</span><strong class="amount-due">${{ shipment.amount_due|floatformat:2 }}</strong>
+          </div>
         </div>
       </section>
 

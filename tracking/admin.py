@@ -47,7 +47,7 @@ class ShipmentAdmin(admin.ModelAdmin):
             "expected_arrival_datetime",
         )}),
         ("Package details", {"fields": (
-            "package_description", "weight", "price", "amount_due",
+            "package_description", "weight", ("price", "amount_due"),
         )}),
         ("Shipper information", {"classes": ("collapse",), "fields": (
             "shipper_full_name", "shipper_city", "shipper_country",
