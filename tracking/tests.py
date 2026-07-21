@@ -15,6 +15,10 @@ class TrackingResultTests(TestCase):
         self.shipment = Shipment.objects.create(
             tracking_number="POVA-PREMIUM-01",
             status="In Transit",
+            shipper_full_name="Ada Sender",
+            shipper_address="12 Marina Road",
+            receiver_full_name="Bola Receiver",
+            receiver_address="7 Central Avenue",
             dispatch_location="Lagos Dispatch Hub",
             dispatch_latitude=6.524379,
             dispatch_longitude=3.379206,
@@ -34,9 +38,15 @@ class TrackingResultTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Movement timeline")
+        self.assertContains(response, "Ada Sender")
+        self.assertContains(response, "Bola Receiver")
         self.assertContains(response, "Benin Transit Point")
         self.assertContains(response, '"type": "current"')
         self.assertEqual(len(response.context["route_points"]), 3)
+
+        html = response.content.decode()
+        self.assertLess(html.index("Shipper &amp; receiver"), html.index("Movement timeline"))
+        self.assertLess(html.index("Movement timeline"), html.index("Live route"))
 
     def test_unknown_tracking_number_has_friendly_empty_state(self):
         response = self.client.get(

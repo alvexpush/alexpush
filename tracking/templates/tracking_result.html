@@ -56,39 +56,69 @@
             <span>Copy number</span>
           </button>
         </div>
-        <div class="status-pill status-{{ shipment.status|slugify }}">
-          <span class="status-pulse"></span>{{ shipment.status }}
-        </div>
       </div>
 
-      <div class="map-card reveal">
-        <div class="map-toolbar">
-          <div>
-            <span class="section-kicker">Live route</span>
-            <h3>{{ shipment.dispatch_location|default:shipment.shipper_city|default:"Dispatch" }} <span>to</span> {{ shipment.destination_location|default:shipment.receiver_city|default:"Destination" }}</h3>
+      <section class="parties-card reveal" aria-label="Shipper and receiver details">
+        <div class="parties-heading">
+          <div><span class="section-kicker">Delivery information</span><h3>Shipper &amp; receiver</h3></div>
+          <span class="secure-detail">Protected shipment details</span>
+        </div>
+        <div class="parties-grid">
+          <article class="party-block shipper-block">
+            <div class="party-label">
+              <span class="party-icon">
+                <svg viewBox="0 0 24 24"><path d="M3 9.5 12 5l9 4.5M5 10.5V19h14v-8.5M9 19v-5h6v5"/></svg>
+              </span>
+              <div><small>Origin contact</small><h4>Shipper</h4></div>
+            </div>
+            <dl class="party-details">
+              <div><dt>Full name</dt><dd>{{ shipment.shipper_full_name|default:"Not provided" }}</dd></div>
+              <div><dt>Address</dt><dd>{{ shipment.shipper_address|default:"Not provided"|linebreaksbr }}</dd></div>
+              <div><dt>City &amp; country</dt><dd>{{ shipment.shipper_city|default:"—" }}{% if shipment.shipper_country %}, {{ shipment.shipper_country }}{% endif %}</dd></div>
+              <div><dt>Email</dt><dd>{% if shipment.shipper_email %}<a href="mailto:{{ shipment.shipper_email }}">{{ shipment.shipper_email }}</a>{% else %}Not provided{% endif %}</dd></div>
+            </dl>
+          </article>
+
+          <div class="delivery-direction" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+            <span></span>
           </div>
-          <div class="live-badge"><span></span> Live location</div>
-        </div>
-        <div id="shipment-map" aria-label="Map showing the shipment route"></div>
-        <div class="map-empty" id="map-empty" hidden>
-          <div class="empty-icon">⌖</div>
-          <h3>Route coordinates pending</h3>
-          <p>The route map will appear as soon as location data is available.</p>
-        </div>
-        <div class="map-legend">
-          <span><i class="legend-dot dispatch"></i> Dispatch</span>
-          <span><i class="legend-dot current"></i> Current</span>
-          <span><i class="legend-dot destination"></i> Destination</span>
-        </div>
-      </div>
 
-      <div class="content-grid">
-        <section class="journey-card reveal">
-          <div class="card-title">
-            <div><span class="section-kicker">Shipment journey</span><h3>Movement timeline</h3></div>
+          <article class="party-block receiver-block">
+            <div class="party-label">
+              <span class="party-icon receiver-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 21s6-5.3 6-11a6 6 0 1 0-12 0c0 5.7 6 11 6 11Z"/><circle cx="12" cy="10" r="2"/></svg>
+              </span>
+              <div><small>Delivery contact</small><h4>Receiver</h4></div>
+            </div>
+            <dl class="party-details">
+              <div><dt>Full name</dt><dd>{{ shipment.receiver_full_name|default:"Not provided" }}</dd></div>
+              <div><dt>Address</dt><dd>{{ shipment.receiver_address|default:"Not provided"|linebreaksbr }}</dd></div>
+              <div><dt>City &amp; country</dt><dd>{{ shipment.receiver_city|default:"—" }}{% if shipment.receiver_country %}, {{ shipment.receiver_country }}{% endif %}</dd></div>
+              <div><dt>Email</dt><dd>{% if shipment.receiver_email %}<a href="mailto:{{ shipment.receiver_email }}">{{ shipment.receiver_email }}</a>{% else %}Not provided{% endif %}</dd></div>
+            </dl>
+          </article>
+        </div>
+        <div class="package-facts">
+          <div><span>Package</span><strong>{{ shipment.package_description|default:"Package" }}</strong></div>
+          <div><span>Weight</span><strong>{% if shipment.weight %}{{ shipment.weight }} kg{% else %}—{% endif %}</strong></div>
+          <div><span>Service</span><strong>Priority logistics</strong></div>
+          <div><span>Expected arrival</span><strong>{% if shipment.expected_arrival_datetime %}{{ shipment.expected_arrival_datetime|date:"M d, Y · H:i" }}{% else %}Pending{% endif %}</strong></div>
+        </div>
+      </section>
+
+      <section class="journey-card journey-card-wide reveal">
+        <div class="card-title timeline-title">
+          <div><span class="section-kicker">Shipment journey</span><h3>Movement timeline</h3></div>
+          <div class="timeline-status">
             <span class="updated">Updated {% if shipment.current_location_datetime %}{{ shipment.current_location_datetime|timesince }} ago{% else %}recently{% endif %}</span>
+            <div class="status-pill status-{{ shipment.status|slugify }}">
+              <span class="status-pulse"></span>{{ shipment.status }}
+            </div>
           </div>
-          <div class="journey-line" aria-label="Three stage shipment journey">
+        </div>
+        <div class="journey-line" aria-label="Three stage shipment journey">
             <article class="journey-step completed">
               <div class="step-rail"><span class="step-node"><svg viewBox="0 0 24 24"><path d="m7 12 3 3 7-7"/></svg></span></div>
               <div class="step-content">
@@ -113,21 +143,28 @@
                 <p>{% if shipment.status == 'Delivered' %}The shipment has arrived at its final destination.{% else %}Final handoff to {{ shipment.receiver_full_name|default:"the receiver" }} upon arrival.{% endif %}</p>
               </div>
             </article>
-          </div>
-        </section>
+        </div>
+      </section>
 
-        <aside class="summary-card reveal">
-          <span class="section-kicker">Package details</span>
-          <h3>Shipment summary</h3>
-          <dl>
-            <div><dt>Contents</dt><dd>{{ shipment.package_description|default:"Package" }}</dd></div>
-            <div><dt>Weight</dt><dd>{% if shipment.weight %}{{ shipment.weight }} kg{% else %}—{% endif %}</dd></div>
-            <div><dt>Service</dt><dd>Priority logistics</dd></div>
-            <div><dt>Receiver</dt><dd>{{ shipment.receiver_full_name|default:"—" }}</dd></div>
-            <div><dt>Destination</dt><dd>{{ shipment.destination_location|default:shipment.receiver_city|default:"—" }}{% if shipment.receiver_country %}, {{ shipment.receiver_country }}{% endif %}</dd></div>
-          </dl>
-          <a class="support-link" href="{% url 'contact' %}"><span>Need help with this shipment?</span><b>Contact support →</b></a>
-        </aside>
+      <div class="map-card map-card-layered reveal">
+        <div class="map-toolbar">
+          <div>
+            <span class="section-kicker">Live route</span>
+            <h3>{{ shipment.dispatch_location|default:shipment.shipper_city|default:"Dispatch" }} <span>to</span> {{ shipment.destination_location|default:shipment.receiver_city|default:"Destination" }}</h3>
+          </div>
+          <div class="live-badge"><span></span> Live location</div>
+        </div>
+        <div id="shipment-map" aria-label="Map showing the shipment route"></div>
+        <div class="map-empty" id="map-empty" hidden>
+          <div class="empty-icon">⌖</div>
+          <h3>Route coordinates pending</h3>
+          <p>The route map will appear as soon as location data is available.</p>
+        </div>
+        <div class="map-legend">
+          <span><i class="legend-dot dispatch"></i> Dispatch</span>
+          <span><i class="legend-dot current"></i> Current</span>
+          <span><i class="legend-dot destination"></i> Destination</span>
+        </div>
       </div>
 
       {% if shipment.photos.all %}
